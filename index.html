@@ -9,7 +9,10 @@
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <div class="background" aria-hidden="true"></div>
+    <div class="background" aria-hidden="true">
+        <video id="background-video" class="background-video" autoplay muted loop playsinline preload="none"></video>
+    </div>
+    <div id="squadron-layer" class="squadron-layer" aria-hidden="true"></div>
     <div class="ambient-glow ambient-glow--one" aria-hidden="true"></div>
     <div class="ambient-glow ambient-glow--two" aria-hidden="true"></div>
 
@@ -26,13 +29,13 @@
             <div class="card-topline">
                 <span class="eyebrow"><span class="eyebrow-star">✦</span> UM MOMENTO SÓ SEU</span>
                 <div class="wallpaper-control">
-                    <span id="wallpaper-hint" class="wallpaper-hint" aria-hidden="true">Clique para trocar o papel de parede</span>
-                    <button id="btn-fundo" class="icon-button" type="button" aria-label="Mudar papel de parede" title="Mudar papel de parede">
-                        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none">
-                            <rect x="3.5" y="4.5" width="17" height="15" rx="2.5"></rect>
-                            <circle cx="9" cy="10" r="1.5"></circle>
-                            <path d="m5 17 4.5-4 3 2.5 2.5-2 4 3.5"></path>
-                        </svg>
+                    <button id="btn-auto-fundo" class="auto-bg-toggle" type="button" aria-pressed="false" aria-label="Alternar troca automática de fundo" title="Alternar entre troca automática a cada 3 minutos e fundo fixo">
+                        <span class="auto-bg-toggle__dot" aria-hidden="true"></span>
+                        <span id="auto-bg-text">FIXO</span>
+                    </button>
+                    <button id="btn-fundo" class="clip-button" type="button" aria-label="Mudar papel de parede" title="Mudar papel de parede">
+                        <span>MUDAR FUNDO</span>
+                        <strong id="clip-number">01</strong>
                     </button>
                 </div>
             </div>
@@ -55,10 +58,10 @@
                     </div>
                     <time id="relogio-local" class="clock-display" aria-label="Horário local">00:00:00</time>
                     <p id="data-local" class="date-display"></p>
-                    <button id="btn-fonte" class="text-button" type="button" aria-pressed="false">
-                        <span class="text-button-icon" aria-hidden="true">Aa</span>
-                        <span>Alternar estilo do relógio</span>
-                        <span class="button-arrow" aria-hidden="true">↗</span>
+                    <button id="btn-fonte" class="text-button" type="button" title="Clique para alternar entre os 4 modelos de relógio">
+                        <span class="text-button-icon" id="clock-style-index" aria-hidden="true">01</span>
+                        <span>Mudar relógio</span>
+                        <span class="button-arrow" aria-hidden="true">↻</span>
                     </button>
                 </section>
 
@@ -91,10 +94,16 @@
 
             <section class="audio-visualizer" aria-label="Visualizador de áudio">
                 <div class="audio-visualizer__heading">
-                    <span class="audio-visualizer__label">VISUALIZADOR DE ÁUDIO</span>
-                    <span id="audio-status" class="audio-visualizer__status">DISPONÍVEL NO WALLPAPER ENGINE</span>
+                    <div class="nj-merch-seal" aria-label="NewJeans Timeless">
+                        <span class="nj-merch-seal__star" aria-hidden="true">✦</span>
+                        <span class="nj-merch-seal__monogram">NJ</span>
+                        <span class="nj-merch-seal__name">TIMELESS</span>
+                    </div>
                 </div>
-                <div id="audio-bars" class="audio-visualizer__bars" aria-hidden="true"></div>
+                <div class="audio-visualizer__stage">
+                    <div id="audio-dancers" class="audio-dancers" aria-hidden="true"></div>
+                    <div id="audio-bars" class="audio-visualizer__bars" aria-hidden="true"></div>
+                </div>
             </section>
 
             <footer class="card-footer">
